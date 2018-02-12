@@ -5,9 +5,11 @@ Below is an example of such case using regular collection:
 ```
 private IEnumerable<WiFiObjectViewModel> _wifiNetworks;
 
-public IEnumerable<WiFiObjectViewModel> WiFiNetworks => _wifiNetworks ?? (_wifiNetworks = CreateWiFiNetworks());
+public IEnumerable<WiFiObjectViewModel> WiFiNetworks => _wifiNetworks ?? 
+(_wifiNetworks = CreateWiFiNetworks());
 private IEnumerable<WiFiObjectViewModel> CreateWiFiNetworks()
 {
-    return _dataService.WiFiNetworks.Select(t => new WiFiObjectViewModel(arg as WiFiNetwork));
+    return _dataService.WiFiNetworks.Select(t => 
+         new WiFiObjectViewModel(arg as WiFiNetwork));
 }
 ```
